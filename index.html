@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111d">
+  <title>FieldScope C5 · Bluefy Dashboard</title>
+  <style>
+    :root { color-scheme: dark; --bg:#07111d; --panel:#0c1a29; --panel2:#0f2234; --line:#1e3a50; --text:#eaf4ff; --muted:#91a9bd; --aqua:#5eead4; --blue:#65b6ff; --amber:#ffcc66; --red:#ff7b8c; --green:#6ee7a8; }
+    * { box-sizing:border-box } body { margin:0; min-width:320px; background:radial-gradient(circle at 85% -20%,#12395c 0,transparent 35%),var(--bg); color:var(--text); font:15px/1.45 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width:1280px; margin:auto; padding:24px 16px 48px; }
+    .top { display:flex; justify-content:space-between; gap:18px; align-items:flex-start; margin-bottom:20px } h1 { margin:0; letter-spacing:-.045em; font-size:clamp(28px,6vw,48px) } .eyebrow { color:var(--aqua); letter-spacing:.12em; text-transform:uppercase; font-size:11px; font-weight:800; margin:0 0 6px } .sub { margin:8px 0 0; color:var(--muted); max-width:700px }.badge { border:1px solid var(--line); background:#081725bb; padding:8px 11px; border-radius:999px; white-space:nowrap; color:var(--muted); font-size:12px }.badge.on { color:#07111d; background:var(--aqua); border-color:var(--aqua); font-weight:800 }
+    .panel { background:linear-gradient(145deg,#0d1d2db8,#091724dc); border:1px solid var(--line); border-radius:18px; box-shadow:0 14px 40px #0003; }.controls { padding:14px; display:flex; flex-wrap:wrap; gap:9px; align-items:center; }.status { margin-left:auto; color:var(--muted); font-size:13px; min-width:180px; text-align:right } button { border:1px solid #28506d; background:#112a3e; color:var(--text); border-radius:10px; padding:10px 13px; cursor:pointer; font:700 13px inherit; transition:.15s transform,.15s background }.primary { background:var(--aqua); border-color:var(--aqua); color:#062019 }.accent { background:#1c5481; border-color:#2d7db7 }.warn { color:var(--amber) } button:active { transform:translateY(1px) } button:disabled { opacity:.45; cursor:not-allowed }
+    .notice { color:var(--muted); padding:12px 14px; margin:14px 0 18px; font-size:13px }.notice strong { color:var(--text) }.grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:14px }.metric { padding:15px }.metric .label { color:var(--muted); text-transform:uppercase; letter-spacing:.08em; font-size:10px; font-weight:800 }.metric .value { font-size:32px; font-weight:800; letter-spacing:-.05em; margin-top:3px }.metric .detail { color:var(--muted); font-size:12px }.value.aqua { color:var(--aqua) }.value.blue { color:var(--blue) }.value.amber { color:var(--amber) }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:14px }.section { overflow:hidden }.section-head { padding:14px 16px; display:flex; gap:12px; align-items:baseline; border-bottom:1px solid var(--line) }.section h2 { margin:0; font-size:16px; letter-spacing:-.02em }.section-head span { color:var(--muted); font-size:12px }.table-wrap { overflow:auto; max-height:420px } table { width:100%; border-collapse:collapse; font-size:13px } th { color:var(--muted); font-size:10px; letter-spacing:.08em; text-transform:uppercase; text-align:left; padding:11px 14px; position:sticky; top:0; background:#0e1e2eeF; } td { padding:10px 14px; border-top:1px solid #143047; white-space:nowrap; max-width:240px; overflow:hidden; text-overflow:ellipsis } td.name { font-weight:700 } .signal { display:inline-flex; gap:2px; align-items:flex-end; height:13px; margin-right:7px }.signal i { background:#31536b; width:3px; border-radius:4px }.signal i:nth-child(1){height:3px}.signal i:nth-child(2){height:6px}.signal i:nth-child(3){height:9px}.signal i:nth-child(4){height:12px}.signal[data-strength="4"] i,.signal[data-strength="3"] i:nth-child(-n+3),.signal[data-strength="2"] i:nth-child(-n+2),.signal[data-strength="1"] i:first-child { background:var(--green) }.rssi { font-variant-numeric:tabular-nums }.empty { padding:40px 16px; color:var(--muted); text-align:center }.samples { margin-top:14px }.sample-list { display:grid; gap:8px; padding:12px }.sample { display:grid; grid-template-columns:1.2fr 1fr 1fr auto; align-items:center; gap:10px; padding:10px 12px; border:1px solid #18374d; border-radius:10px; background:#091827 }.sample small { color:var(--muted); display:block }.privacy { margin-top:15px; padding:15px; color:var(--muted); font-size:12px }.privacy strong { color:var(--text) } code { color:var(--aqua); font-family:ui-monospace,SFMono-Regular,Consolas,monospace }
+    @media(max-width:820px){ .top{display:block}.badge{display:inline-block;margin-top:12px}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.status{margin-left:0;text-align:left;flex-basis:100%}.sample{grid-template-columns:1fr 1fr}.sample button{grid-column:span 2} } @media(max-width:430px){ main{padding:17px 11px 34px}.controls{gap:7px}button{padding:9px 10px}.metric .value{font-size:27px}.sample{grid-template-columns:1fr} .sample button{grid-column:auto} }
+  </style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div><p class="eyebrow">ESP32-C5 · Bluetooth field console</p><h1>FieldScope</h1><p class="sub">Nearby Wi‑Fi and Bluetooth Low Energy reconnaissance for your own space. Connect with Bluefy, run a survey, and build location-tagged samples from your iPhone.</p></div>
+    <div class="badge" id="connection">Not connected</div>
+  </header>
+
+  <section class="panel controls" aria-label="Controls">
+    <button class="primary" id="connect">Connect C5</button>
+    <button class="accent" id="survey" disabled>Run live survey</button>
+    <button id="gps" disabled>Use iPhone location</button>
+    <button id="sample" disabled>Save map sample</button>
+    <button id="export" disabled>Export JSON</button>
+    <button class="warn" id="clear" disabled>Clear samples</button>
+    <div class="status" id="status">Open this page inside Bluefy, then connect.</div>
+  </section>
+
+  <div class="panel notice"><strong>Direct and private:</strong> the site is only the dashboard. Your phone reads results directly from the C5 over BLE; it does not upload radio scans or location data. Signal level estimates proximity, not an exact direction or distance.</div>
+
+  <section class="grid">
+    <article class="panel metric"><div class="label">Wi‑Fi access points</div><div class="value aqua" id="wifi-count">—</div><div class="detail" id="wifi-detail">Run a survey to populate</div></article>
+    <article class="panel metric"><div class="label">BLE advertisers</div><div class="value blue" id="ble-count">—</div><div class="detail">Passively observed nearby</div></article>
+    <article class="panel metric"><div class="label">Strongest Wi‑Fi</div><div class="value amber" id="strong-wifi">—</div><div class="detail" id="strong-wifi-name">No results yet</div></article>
+    <article class="panel metric"><div class="label">GPS / map samples</div><div class="value" id="sample-count">0</div><div class="detail" id="gps-detail">Location not attached</div></article>
+  </section>
+
+  <section class="two">
+    <article class="panel section"><div class="section-head"><h2>Wi‑Fi radar</h2><span>SSID · security · channel · RSSI</span></div><div class="table-wrap"><table><thead><tr><th>Network</th><th>Signal</th><th>Channel</th><th>Security</th></tr></thead><tbody id="wifi-list"><tr><td class="empty" colspan="4">Waiting for a C5 survey.</td></tr></tbody></table></div></article>
+    <article class="panel section"><div class="section-head"><h2>Nearby BLE radar</h2><span>Advertisement-only observer</span></div><div class="table-wrap"><table><thead><tr><th>Device</th><th>Signal</th><th>Seen</th><th>Address</th></tr></thead><tbody id="ble-list"><tr><td class="empty" colspan="4">Waiting for Bluetooth observations.</td></tr></tbody></table></div></article>
+  </section>
+
+  <section class="panel section samples"><div class="section-head"><h2>Walk-and-sample map log</h2><span>Local to this phone · useful for dead-zone mapping</span></div><div id="sample-list" class="sample-list"><div class="empty">Save samples while moving through the area to compare coverage.</div></div></section>
+  <footer class="panel privacy"><strong>Bluefy setup:</strong> open this HTTPS page in Bluefy, tap <strong>Connect C5</strong>, choose <code>C5 FieldScope</code>, then tap <strong>Run live survey</strong>. Tap <strong>Use iPhone location</strong> once if you want each saved sample GPS-tagged. The C5 uses only passive BLE observation and Wi‑Fi access-point scans.</footer>
+</main>
+<script>
+(() => {
+  const UUID = { service: 0xF5C0, command: 0xF5C1, status: 0xF5C2, gps: 0xF5C3, data: 0xF5C4 };
+  const encoder = new TextEncoder(), decoder = new TextDecoder();
+  const el = id => document.getElementById(id);
+  const ui = Object.fromEntries(['connection','status','connect','survey','gps','sample','export','clear','wifi-count','ble-count','strong-wifi','strong-wifi-name','sample-count','gps-detail','wifi-detail','wifi-list','ble-list','sample-list'].map(id => [id, el(id)]));
+  const state = { device:null, command:null, status:null, gps:null, data:null, wifi:[], ble:[], location:null, samples:loadSamples() };
+
+  function loadSamples() { try { return JSON.parse(localStorage.getItem('fieldscope-samples') || '[]'); } catch { return []; } }
+  function saveSamples() { localStorage.setItem('fieldscope-samples', JSON.stringify(state.samples)); renderSamples(); }
+  function message(text, problem=false) { ui.status.textContent = text; ui.status.style.color = problem ? 'var(--red)' : 'var(--muted)'; }
+  function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+  function setConnected(connected) { ui.connection.textContent = connected ? 'C5 connected over BLE' : 'Not connected'; ui.connection.className = connected ? 'badge on' : 'badge'; [ui.survey,ui.gps,ui.sample,ui.export,ui.clear].forEach(button => button.disabled = !connected || (button === ui.sample && !state.wifi.length && !state.ble.length)); ui.connect.textContent = connected ? 'Reconnect C5' : 'Connect C5'; }
+  function bytes(value) { return encoder.encode(value); }
+  async function write(characteristic, text) { if (characteristic.writeValueWithResponse) return characteristic.writeValueWithResponse(bytes(text)); return characteristic.writeValue(bytes(text)); }
+  async function readJSON(characteristic) { const value = await characteristic.readValue(); return JSON.parse(decoder.decode(value.buffer)); }
+  function strength(rssi) { return rssi >= -55 ? 4 : rssi >= -67 ? 3 : rssi >= -78 ? 2 : 1; }
+  function escapeHTML(value) { return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])); }
+  function signal(rssi) { const bars = strength(Number(rssi)); return `<span class="signal" data-strength="${bars}" aria-label="${rssi} dBm"><i></i><i></i><i></i><i></i></span><span class="rssi">${rssi} dBm</span>`; }
+  async function record(kind, index) { await write(state.data, `${kind}:${index}`); await sleep(35); return readJSON(state.data); }
+  async function loadRecords(kind, count) { const records = []; const limit = Math.min(Number(count) || 0, 45); for (let index = 0; index < limit; index++) { try { const entry = await record(kind, index); if (!entry.error) records.push(entry); } catch (error) { console.warn(`Could not read ${kind} ${index}`, error); } } return records; }
+  function renderRadar() {
+    state.wifi.sort((a,b) => Number(b.rssi)-Number(a.rssi)); state.ble.sort((a,b) => Number(b.averageRssi ?? b.rssi)-Number(a.averageRssi ?? a.rssi));
+    ui['wifi-count'].textContent = state.wifi.length; ui['ble-count'].textContent = state.ble.length;
+    const best = state.wifi[0]; ui['strong-wifi'].textContent = best ? `${best.rssi}` : '—'; ui['strong-wifi-name'].textContent = best ? `${best.ssid || '(hidden)'} · ${best.channel} ch` : 'No results yet'; ui['wifi-detail'].textContent = best ? 'dBm · strongest visible AP' : 'Run a survey to populate';
+    ui['wifi-list'].innerHTML = state.wifi.length ? state.wifi.map(network => `<tr><td class="name" title="${escapeHTML(network.bssid)}">${escapeHTML(network.ssid || '(hidden SSID)')}<small>${escapeHTML(network.band || '')}</small></td><td>${signal(network.rssi)}</td><td>${escapeHTML(network.channel)}</td><td>${escapeHTML(network.security || 'Unknown')}</td></tr>`).join('') : '<tr><td class="empty" colspan="4">No Wi‑Fi results yet.</td></tr>';
+    ui['ble-list'].innerHTML = state.ble.length ? state.ble.map(device => `<tr><td class="name">${escapeHTML(device.name || 'Unnamed BLE device')}<small>${escapeHTML(device.sightings || 1)} sightings</small></td><td>${signal(Math.round(device.averageRssi ?? device.rssi))}</td><td>${escapeHTML(device.lastSeen ? `${device.lastSeen}s` : 'Now')}</td><td title="${escapeHTML(device.address)}">${escapeHTML(device.address)}</td></tr>`).join('') : '<tr><td class="empty" colspan="4">No BLE advertisements observed yet.</td></tr>';
+    setConnected(Boolean(state.device?.gatt?.connected));
+  }
+  function renderSamples() { ui['sample-count'].textContent = state.samples.length; ui.clear.disabled = !state.device?.gatt?.connected || !state.samples.length; ui.export.disabled = !state.device?.gatt?.connected || !state.samples.length; ui['sample-list'].innerHTML = state.samples.length ? state.samples.slice().reverse().map((sample, reversedIndex) => { const index = state.samples.length - 1 - reversedIndex; return `<div class="sample"><div><strong>${escapeHTML(sample.wifi?.ssid || sample.ble?.name || 'Radio sample')}</strong><small>${new Date(sample.time).toLocaleString()}</small></div><div><strong>${sample.wifi?.rssi ?? '—'} dBm</strong><small>best Wi‑Fi · ${sample.wifi?.channel ?? '—'} ch</small></div><div><strong>${sample.location ? `${sample.location.latitude.toFixed(5)}, ${sample.location.longitude.toFixed(5)}` : 'No GPS'}</strong><small>${sample.location ? `±${Math.round(sample.location.accuracy)} m` : 'Add location before sampling'}</small></div><button data-remove="${index}">Remove</button></div>`; }).join('') : '<div class="empty">Save samples while moving through the area to compare coverage.</div>'; ui['sample-list'].querySelectorAll('[data-remove]').forEach(button => button.addEventListener('click', () => { state.samples.splice(Number(button.dataset.remove), 1); saveSamples(); })); }
+  async function connect() {
+    if (!navigator.bluetooth) { message('Bluefy’s Web Bluetooth support is required. Open this page inside Bluefy.', true); return; }
+    try { message('Choose C5 FieldScope in the Bluetooth picker…'); state.device = await navigator.bluetooth.requestDevice({ filters:[{ services:[UUID.service] }], optionalServices:[UUID.service] }); state.device.addEventListener('gattserverdisconnected', () => { setConnected(false); message('C5 disconnected. Tap Connect C5 to reconnect.', true); }); const server = await state.device.gatt.connect(); const service = await server.getPrimaryService(UUID.service); [state.command,state.status,state.gps,state.data] = await Promise.all([service.getCharacteristic(UUID.command),service.getCharacteristic(UUID.status),service.getCharacteristic(UUID.gps),service.getCharacteristic(UUID.data)]); setConnected(true); message('Connected. Loading nearby BLE observations…'); await refresh(false); } catch (error) { console.error(error); setConnected(false); message(`Could not connect: ${error.message || error}`, true); } }
+  async function refresh(runScan=true) {
+    if (!state.status) return;
+    try { ui.survey.disabled = true; if (runScan) { message('C5 is sweeping Wi‑Fi channels…'); await write(state.command, 'scan'); await sleep(900); for (let tick=0; tick<10; tick++) { const progress = await readJSON(state.status); if (!progress.wifiScanning && tick > 1) break; await sleep(650); } }
+      message('Reading C5 radio records…'); const summary = await readJSON(state.status); const [wifi,ble] = await Promise.all([loadRecords('wifi', summary.wifi),loadRecords('ble', summary.ble)]); state.wifi = wifi; state.ble = ble; renderRadar(); message(`Updated: ${wifi.length} Wi‑Fi APs and ${ble.length} BLE advertisers.`); } catch (error) { console.error(error); message(`Survey error: ${error.message || error}`, true); } finally { ui.survey.disabled = !state.device?.gatt?.connected; } }
+  function useLocation() { if (!navigator.geolocation) { message('This browser cannot provide location.', true); return; } message('Waiting for iPhone location permission…'); navigator.geolocation.getCurrentPosition(async position => { state.location = { latitude:position.coords.latitude, longitude:position.coords.longitude, accuracy:position.coords.accuracy, time:new Date().toISOString() }; ui['gps-detail'].textContent = `GPS ready · ±${Math.round(state.location.accuracy)} m`; try { await write(state.gps, `${state.location.latitude},${state.location.longitude},${state.location.accuracy}`); message('iPhone location attached to C5.'); } catch (error) { message(`GPS attached locally, but C5 write failed: ${error.message || error}`, true); } }, error => message(`Location unavailable: ${error.message}`, true), {enableHighAccuracy:true,timeout:15000,maximumAge:10000}); }
+  function saveSample() { const sample = { time:new Date().toISOString(), location:state.location, wifi:state.wifi[0] || null, ble:state.ble[0] || null, totals:{wifi:state.wifi.length,ble:state.ble.length} }; state.samples.push(sample); saveSamples(); message('Map sample saved on this phone.'); }
+  function exportSamples() { const blob = new Blob([JSON.stringify({ exportedAt:new Date().toISOString(), samples:state.samples },null,2)], {type:'application/json'}); const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=`fieldscope-samples-${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(url); }
+  ui.connect.addEventListener('click', connect); ui.survey.addEventListener('click', () => refresh(true)); ui.gps.addEventListener('click', useLocation); ui.sample.addEventListener('click', saveSample); ui.export.addEventListener('click', exportSamples); ui.clear.addEventListener('click', () => { state.samples=[]; saveSamples(); message('Local samples cleared.'); }); renderSamples();
+})();
+</script>
+</body>
+</html>
